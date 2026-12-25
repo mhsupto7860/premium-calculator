@@ -44,16 +44,16 @@ jobs:
       - name: Rename APK and generate checksum
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist/Supto-Calculator-2.5.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/Supto-Calculator-2.7.apk
           cd dist
-          sha256sum Supto-Calculator-2.5.apk > SHA256SUMS.txt
+          sha256sum Supto-Calculator-2.7.apk > SHA256SUMS.txt
 
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
-          name: Supto-Calculator-2.5-APK
+          name: Supto-Calculator-2.7-APK
           path: |
-            dist/Supto-Calculator-2.5.apk
+            dist/Supto-Calculator-2.7.apk
             dist/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 90
