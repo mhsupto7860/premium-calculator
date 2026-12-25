@@ -6,7 +6,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mhsupto7860/premium-calculator/actions"><img alt="Build" src="https://github.com/mhsupto7860/premium-calculator/actions/workflows/android-build.yml/badge.svg" /></a>
   <a href="https://github.com/mhsupto7860/premium-calculator"><img alt="Platform" src="https://img.shields.io/badge/platform-Android%20%7C%20Web-3DDC84" /></a>
   <a href="https://github.com/mhsupto7860/premium-calculator"><img alt="Offline" src="https://img.shields.io/badge/core%20features-offline-brightgreen" /></a>
 </p>
