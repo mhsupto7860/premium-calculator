@@ -4,13 +4,13 @@ plugins {
 
 android {
     namespace 'com.supto.calculator'
-    compileSdk 35
+    compileSdk 37
 
     defaultConfig {
         applicationId 'com.supto.calculator'
         minSdk 23
-        targetSdk 35
-        versionCode 3
-        versionName '2.1'
+        targetSdk 37
+        versionCode 4
+        versionName '2.2'
     }
 }
