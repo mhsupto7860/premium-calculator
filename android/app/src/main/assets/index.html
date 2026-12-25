@@ -89,6 +89,46 @@ body.native-app .footer{margin-top:clamp(10px,1.8vh,17px)}
 }
 @media(prefers-reduced-motion:no-preference){.key,.icon-btn,.mode-pill button{transition:transform .14s ease,filter .14s ease,box-shadow .2s ease}.icon-btn:active{transform:scale(.94)}}
 
+
+/* 2.8 layout fix: allow long modes to scroll instead of clipping */
+html{min-height:100%;height:auto}
+body.native-app{
+ display:block!important;
+ height:auto!important;
+ min-height:100dvh!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ -webkit-overflow-scrolling:touch;
+ overscroll-behavior-y:contain;
+}
+body.native-app .shell{
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:flex-start!important;
+ min-height:100dvh!important;
+ height:auto!important;
+ padding-bottom:max(18px,env(safe-area-inset-bottom))!important;
+ gap:0!important;
+}
+body.native-app .display{
+ flex:0 0 auto!important;
+ min-height:clamp(112px,18vh,170px)!important;
+ max-height:none!important;
+ margin:clamp(10px,2vh,18px) 0!important;
+}
+body.native-app .mode-row{flex:0 0 auto;margin:8px 0 14px!important}
+body.native-app .science{flex:0 0 auto;margin:0 0 12px!important}
+body.native-app .science.visible{display:grid!important}
+body.native-app #converterPanel{flex:0 0 auto;margin:0 0 14px!important}
+body.native-app #keys{flex:0 0 auto;margin-top:0!important}
+body.native-app #historyPanel,body.native-app #settingsPanel{flex:0 0 auto;margin-bottom:12px}
+body.native-app .footer{flex:0 0 auto;margin-top:16px!important;padding-bottom:8px}
+@media(orientation:landscape) and (max-height:600px){
+ body.native-app .display{min-height:72px!important;margin:5px 0!important}
+ body.native-app .key{height:clamp(36px,9vh,52px)!important}
+ body.native-app .science .key{height:34px!important}
+}
+
 </style>
 </head>
 <body>
@@ -124,7 +164,7 @@ body.native-app .footer{margin-top:clamp(10px,1.8vh,17px)}
   <div class="setting"><span>Angle unit</span><button class="switch" id="angleToggle">DEG</button></div>
   <div class="setting"><span>Theme</span><button class="switch" id="themeToggle">DARK</button></div><div class="setting"><span>Privacy policy</span><button class="switch" id="privacyBtn">VIEW</button></div>
  </div></section>
- <footer class="footer"><span>SUPTO • CALCULATOR</span><span>VERSION 2.7</span></footer>
+ <footer class="footer"><span>SUPTO • CALCULATOR</span><span>VERSION 2.8</span></footer>
 </main>
 <div class="toast" id="toast"></div>
 <script>
