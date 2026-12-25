@@ -50,6 +50,45 @@ body.native-app .footer{margin-top:18px;padding-bottom:4px}
  body.native-app .science .key{height:34px}
  body.native-app .footer{margin-top:6px}
 }
+
+/* Supto Calculator 2.7 — refined premium visual system */
+:root{--accent:#38e6b7;--accent2:#0aa982;--panel:#101c30;--key:#1b2b44;--key2:#263a56;--line:#2b405c;--muted:#93a4bd}
+:root[data-theme="light"]{--accent:#078f6c;--accent2:#087a5d;--panel:#f8fbff;--key:#eaf0f8;--key2:#dce7f3;--line:#d6e0ec;--muted:#687b94}
+body{background:radial-gradient(ellipse at 50% -12%,#1a5260 0,transparent 44%),radial-gradient(ellipse at 100% 70%,#12334b 0,transparent 35%),var(--bg)}
+.shell{background:linear-gradient(155deg,color-mix(in srgb,var(--panel) 96%,white 4%),var(--panel));border:1px solid color-mix(in srgb,var(--accent) 13%,transparent);box-shadow:0 28px 90px #0005, inset 0 1px #ffffff0b}
+.logo{background:linear-gradient(145deg,#35edb8,#078a79);box-shadow:0 8px 26px #12c99a35, inset 0 1px #ffffff50}
+.brand h1{font-weight:760;letter-spacing:-.45px}.brand small{letter-spacing:2px}
+.icon-btn{background:linear-gradient(145deg,var(--key2),var(--key));border:1px solid #ffffff08;box-shadow:inset 0 1px #ffffff0b}
+.display{position:relative;border-radius:23px;margin:16px 0 13px;padding:20px 16px 22px;background:linear-gradient(145deg,#ffffff05,#ffffff00);border:1px solid #ffffff08;min-height:clamp(125px,18vh,175px)}
+.display-label{font-size:11px;letter-spacing:1.4px;text-transform:uppercase}
+.expression{font-size:clamp(15px,3.8vw,19px);min-height:26px}
+.result{font-size:clamp(43px,11vw,60px);font-weight:720;letter-spacing:-2.5px}
+.mode-pill{padding:5px;border:1px solid #ffffff08;background:color-mix(in srgb,var(--key) 94%,black 6%);border-radius:15px}
+.mode-pill button{padding:10px 12px;border-radius:11px;letter-spacing:.3px}
+.mode-pill button.active{background:linear-gradient(145deg,var(--key2),color-mix(in srgb,var(--key2) 80%,var(--accent) 20%));box-shadow:0 3px 12px #0002}
+.key{background:linear-gradient(145deg,color-mix(in srgb,var(--key) 96%,white 4%),var(--key));border:1px solid #ffffff08;box-shadow:inset 0 1px #ffffff0b,0 5px 12px #0000000b;font-weight:680}
+.key.op{background:linear-gradient(145deg,var(--key2),color-mix(in srgb,var(--key2) 88%,black 12%));color:var(--accent)}
+.key.danger{background:linear-gradient(145deg,#593446,#422839);color:#ff9ab5}
+.key.equal{background:linear-gradient(145deg,#42e9bb,#0aab83);box-shadow:0 8px 22px #0db88c30,inset 0 1px #ffffff55;color:#04251d}
+.key:active{transform:scale(.955);filter:brightness(1.18)}
+.panel{background:linear-gradient(145deg,var(--key),color-mix(in srgb,var(--key) 88%,black 12%));border-color:var(--line);box-shadow:0 12px 30px #0002}
+.footer{letter-spacing:1.6px;font-weight:650}
+.toast{z-index:20}
+body.native-app .shell{padding:max(10px,env(safe-area-inset-top)) clamp(13px,3.8vw,24px) max(10px,env(safe-area-inset-bottom));gap:0}
+body.native-app .display{flex:1;min-height:clamp(105px,15vh,180px);max-height:30vh;margin:clamp(8px,2vh,18px) 0;padding:clamp(14px,2.8vh,25px) 16px;justify-content:flex-end}
+body.native-app .mode-row{margin:clamp(5px,1vh,10px) 0 12px}
+body.native-app .keys{gap:clamp(7px,1.8vw,12px)}
+body.native-app .key{height:clamp(54px,8.3vh,78px);border-radius:clamp(15px,3.8vw,22px)}
+body.native-app .science .key{height:clamp(38px,5.1vh,48px)}
+body.native-app .footer{margin-top:clamp(10px,1.8vh,17px)}
+@media(orientation:landscape) and (max-height:600px){
+ body.native-app .shell{gap:5px}
+ body.native-app .display{max-height:22vh;min-height:58px;margin:4px 0;padding:8px 14px}
+ body.native-app .mode-row{margin:3px 0 5px}
+ body.native-app .key{height:clamp(35px,9vh,49px)}
+}
+@media(prefers-reduced-motion:no-preference){.key,.icon-btn,.mode-pill button{transition:transform .14s ease,filter .14s ease,box-shadow .2s ease}.icon-btn:active{transform:scale(.94)}}
+
 </style>
 </head>
 <body>
@@ -85,7 +124,7 @@ body.native-app .footer{margin-top:18px;padding-bottom:4px}
   <div class="setting"><span>Angle unit</span><button class="switch" id="angleToggle">DEG</button></div>
   <div class="setting"><span>Theme</span><button class="switch" id="themeToggle">DARK</button></div><div class="setting"><span>Privacy policy</span><button class="switch" id="privacyBtn">VIEW</button></div>
  </div></section>
- <footer class="footer"><span>SUPTO • CALCULATOR</span><span>VERSION 2.5</span></footer>
+ <footer class="footer"><span>SUPTO • CALCULATOR</span><span>VERSION 2.7</span></footer>
 </main>
 <div class="toast" id="toast"></div>
 <script>
