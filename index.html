@@ -129,6 +129,32 @@ body.native-app .footer{flex:0 0 auto;margin-top:16px!important;padding-bottom:8
  body.native-app .science .key{height:34px!important}
 }
 
+
+/* 2.9 visual restoration: bring back the 2.7 premium proportions while retaining 2.8 scrolling */
+body.native-app .shell{
+ padding:max(10px,env(safe-area-inset-top)) clamp(13px,3.8vw,24px) max(10px,env(safe-area-inset-bottom))!important;
+ justify-content:flex-start!important;
+}
+body.native-app .display{
+ flex:0 0 auto!important;
+ min-height:clamp(105px,15vh,180px)!important;
+ max-height:30vh!important;
+ margin:clamp(8px,2vh,18px) 0!important;
+ padding:clamp(14px,2.8vh,25px) 16px!important;
+}
+body.native-app .mode-row{margin:clamp(5px,1vh,10px) 0 12px!important}
+body.native-app .science{margin-bottom:10px!important}
+body.native-app #converterPanel{margin-top:12px!important;margin-bottom:12px!important}
+body.native-app .keys{gap:clamp(7px,1.8vw,12px)!important}
+body.native-app .key{height:clamp(54px,8.3vh,78px)!important;border-radius:clamp(15px,3.8vw,22px)!important}
+body.native-app .science .key{height:clamp(38px,5.1vh,48px)!important;border-radius:12px!important}
+body.native-app .footer{margin-top:clamp(10px,1.8vh,17px)!important}
+@media(orientation:landscape) and (max-height:600px){
+ body.native-app .display{max-height:22vh!important;min-height:58px!important;margin:4px 0!important;padding:8px 14px!important}
+ body.native-app .mode-row{margin:3px 0 5px!important}
+ body.native-app .key{height:clamp(35px,9vh,49px)!important}
+}
+
 </style>
 </head>
 <body>
@@ -164,7 +190,7 @@ body.native-app .footer{flex:0 0 auto;margin-top:16px!important;padding-bottom:8
   <div class="setting"><span>Angle unit</span><button class="switch" id="angleToggle">DEG</button></div>
   <div class="setting"><span>Theme</span><button class="switch" id="themeToggle">DARK</button></div><div class="setting"><span>Privacy policy</span><button class="switch" id="privacyBtn">VIEW</button></div>
  </div></section>
- <footer class="footer"><span>SUPTO • CALCULATOR</span><span>VERSION 2.8</span></footer>
+ <footer class="footer"><span>SUPTO • CALCULATOR</span><span>VERSION 2.9</span></footer>
 </main>
 <div class="toast" id="toast"></div>
 <script>
