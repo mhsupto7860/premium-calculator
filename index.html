@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090f1d">
-<meta name="description" content="A beautiful, lightweight premium calculator with scientific functions and calculation history.">
-<title>Nova — Premium Calculator</title>
+<meta name="description" content="Supto Calculator — a beautiful, lightweight premium calculator with scientific functions and calculation history.">
+<title>Supto Calculator</title>
 <style>
 :root{color-scheme:dark;--bg:#080e1b;--panel:#111b2d;--key:#1d2a40;--key2:#26364e;--text:#f5f8ff;--muted:#8d9bb2;--accent:#20d3a0;--accent2:#0ba77d;--danger:#492c3b;--line:#26364d;--shadow:0 24px 70px #0006}
 :root[data-theme="light"]{color-scheme:light;--bg:#eaf0f8;--panel:#fff;--key:#edf2f8;--key2:#dfe8f2;--text:#172235;--muted:#718096;--accent:#079b73;--accent2:#087c60;--danger:#ffe5ec;--line:#dce4ee;--shadow:0 24px 70px #26364d20}
@@ -25,9 +25,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 </style>
 </head>
 <body>
-<main class="shell" aria-label="Premium calculator">
+<main class="shell" aria-label="Supto Calculator">
  <header class="top">
-  <div class="brand"><div class="logo">N</div><div><h1>Nova Calculator</h1><small>Precision, beautifully</small></div></div>
+  <div class="brand"><div class="logo">S</div><div><h1>Supto Calculator</h1><small>Precision, beautifully</small></div></div>
   <div class="actions"><button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">☼</button><button class="icon-btn" id="historyBtn" aria-label="History" title="History">◷</button><button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button></div>
  </header>
  <section class="display" aria-live="polite">
@@ -55,7 +55,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
   <div class="setting"><span>Angle unit</span><button class="switch" id="angleToggle">DEG</button></div>
   <div class="setting"><span>Theme</span><button class="switch" id="themeToggle">DARK</button></div>
  </div></section>
- <footer class="footer"><span>NOVA • CALCULATOR</span><span>VERSION 1.0</span></footer>
+ <footer class="footer"><span>SUPTO • CALCULATOR</span><span>VERSION 1.0</span></footer>
 </main>
 <div class="toast" id="toast"></div>
 <script>
@@ -67,8 +67,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
  const result=$('result'),expression=$('expression');
  function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
  function feedback(){if(vibration&&navigator.vibrate)navigator.vibrate(10);if(sound){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.frequency.value=620;g.gain.value=.025;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.025);o.onended=()=>c.close()}catch{}}}
- function render(){result.textContent=expr||'0';result.classList.remove('error');$('angleLabel').textContent=angle;$('memoryLabel').textContent=memory?'M':'';
- }
+ function render(){result.textContent=expr||'0';result.classList.remove('error');$('angleLabel').textContent=angle;$('memoryLabel').textContent=memory?'M':''}
  function fail(){result.textContent='Invalid expression';result.classList.add('error')}
  function tokenize(s){
   const tokens=[];let i=0;
@@ -83,10 +82,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
  }
  function calculateExpression(source){
   let ts=tokenize(source),pos=0;
-  // Convert unary +/- into a safe recursive-descent grammar; no eval or Function.
   function primary(){
    let t=ts[pos];
-   if(t&&t.t==='+' ){pos++;return primary()}
+   if(t&&t.t==='+'){pos++;return primary()}
    if(t&&t.t==='-'){pos++;return -primary()}
    if(t&&t.t==='n'){pos++;return t.v}
    if(t&&t.t==='('){pos++;let v=addsub();if(!ts[pos]||ts[pos].t!==')')throw Error('Missing )');pos++;return v}
