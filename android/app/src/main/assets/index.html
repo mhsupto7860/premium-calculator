@@ -34,6 +34,22 @@ body{min-height:100svh;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,
 .panel{margin-top:12px;padding:14px}.footer{margin-top:14px;font-size:9px}
 @media(max-height:760px){body{place-items:start center}.shell{margin:4px auto}.display{min-height:100px;padding:12px 5px}.key{height:clamp(48px,7.4vh,56px)}.science .key{height:38px}}
 @media(max-width:370px){.mode-pill button{padding:8px 7px;font-size:10px}.hint{display:none}.brand small{letter-spacing:1px}.actions{gap:4px}}
+
+/* Native Android: use the full available screen instead of the website card layout */
+body.native-app{display:block;min-height:100dvh;height:100dvh;padding:0;overflow:auto;place-items:initial}
+body.native-app .shell{width:100%;max-width:none;min-height:100dvh;min-height:100dvh;height:auto;margin:0;border:0;border-radius:0;box-shadow:none;padding:max(12px,env(safe-area-inset-top)) clamp(12px,3.5vw,22px) max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between}
+body.native-app .display{flex:1;min-height:clamp(130px,22vh,260px);padding:clamp(18px,4vh,34px) 5px}
+body.native-app .keys{gap:clamp(8px,2.2vw,14px)}
+body.native-app .key{height:clamp(58px,9.2vh,88px);border-radius:clamp(15px,4vw,23px)}
+body.native-app .science .key{height:clamp(40px,5.5vh,54px)}
+body.native-app .footer{margin-top:18px;padding-bottom:4px}
+@media(orientation:landscape) and (max-height:600px){
+ body.native-app .shell{min-height:100dvh;padding:8px 14px;gap:6px}
+ body.native-app .display{min-height:65px;padding:8px 4px}
+ body.native-app .key{height:clamp(38px,10vh,52px)}
+ body.native-app .science .key{height:34px}
+ body.native-app .footer{margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -75,6 +91,7 @@ body{min-height:100svh;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,
 <script>
 (()=>{
  'use strict';
+ if(location.protocol==='file:') document.body.classList.add('native-app');
  const $=id=>document.getElementById(id);
  const store={get(k,d){try{const v=localStorage.getItem('nova-'+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('nova-'+k,JSON.stringify(v))}catch{}}};
  let expr='',justEvaluated=false,angle=store.get('angle','DEG'),sound=store.get('sound',false),vibration=store.get('vibration',false),theme=store.get('theme','dark'),history=store.get('history',[]),memory=store.get('memory',0);
