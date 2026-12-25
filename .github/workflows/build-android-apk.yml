@@ -23,7 +23,7 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Install Android 16 SDK
+      - name: Install Android SDK 36
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
         run: |
@@ -37,14 +37,23 @@ jobs:
         with:
           gradle-version: "8.11.1"
 
-      - name: Build debug APK
+      - name: Build APK
         working-directory: android
         run: gradle assembleDebug
 
-      - name: Upload APK
+      - name: Rename APK and generate checksum
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/Supto-Calculator-2.5.apk
+          cd dist
+          sha256sum Supto-Calculator-2.5.apk > SHA256SUMS.txt
+
+      - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
-          name: Supto-Calculator-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Supto-Calculator-2.5-APK
+          path: |
+            dist/Supto-Calculator-2.5.apk
+            dist/SHA256SUMS.txt
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
