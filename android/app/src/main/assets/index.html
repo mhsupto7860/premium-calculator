@@ -67,9 +67,9 @@ body{min-height:100svh;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,
   <div class="setting"><span>Button sound</span><button class="switch" id="soundToggle">ON</button></div>
   <div class="setting"><span>Vibration</span><button class="switch" id="vibrationToggle">ON</button></div>
   <div class="setting"><span>Angle unit</span><button class="switch" id="angleToggle">DEG</button></div>
-  <div class="setting"><span>Theme</span><button class="switch" id="themeToggle">DARK</button></div>
+  <div class="setting"><span>Theme</span><button class="switch" id="themeToggle">DARK</button></div><div class="setting"><span>Privacy policy</span><button class="switch" id="privacyBtn">VIEW</button></div>
  </div></section>
- <footer class="footer"><span>SUPTO • CALCULATOR</span><span>VERSION 2.1</span></footer>
+ <footer class="footer"><span>SUPTO • CALCULATOR</span><span>VERSION 2.5</span></footer>
 </main>
 <div class="toast" id="toast"></div>
 <script>
@@ -136,7 +136,7 @@ body{min-height:100svh;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,
  $('themeToggle').onclick=()=>{setTheme(theme==='dark'?'light':'dark');updateSettings()};
  $('historyBtn').onclick=()=>{togglePanel('historyPanel');$('settingsPanel').classList.remove('open')};
  $('settingsBtn').onclick=()=>{togglePanel('settingsPanel');$('historyPanel').classList.remove('open')};
- $('closeSettings').onclick=()=>$('settingsPanel').classList.remove('open');
+ $('closeSettings').onclick=()=>$('settingsPanel').classList.remove('open'); $('privacyBtn').onclick=()=>{window.location.href='privacy.html'};
  $('clearHistory').onclick=()=>{history=[];store.set('history',history);renderHistory();toast('History cleared')};
  $('soundToggle').onclick=()=>{sound=!sound;store.set('sound',sound);updateSettings();feedback()};
  $('vibrationToggle').onclick=()=>{vibration=!vibration;store.set('vibration',vibration);updateSettings();feedback()};
